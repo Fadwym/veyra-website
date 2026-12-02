@@ -41,14 +41,6 @@ body{background:radial-gradient(circle at 12% 8%,#f8dce8 0 7%,transparent 23%),r
 .sticker{border-radius:9px 3px 10px 4px;border:1px solid #e8c6d6}
 .sticker.blue{background:#d9efff}.sticker.pink{background:#ffd9e5}
 .pinned{border-radius:5px 13px 4px 10px;background:#fff0a8}
-.doodle-dock{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);flex-wrap:wrap;margin:8px auto 28px;padding:20px 12px 14px;max-width:760px;background:#f6efff;border:2px dashed #d7c3ec;border-radius:20px;position:relative}
-.doodle-dock:before{content:"sticker drawer";position:absolute;top:-12px;left:22px;padding:2px 10px;background:#dff4e3;border-radius:12px;font:11px "Courier New",monospace;color:#4f735b;transform:rotate(-3deg)}
-.doodle-dock img{width:clamp(65px,11vw,100px);height:clamp(65px,11vw,100px);object-fit:contain;filter:drop-shadow(2px 4px 2px #4d3b5b20);animation:floaty 4s ease-in-out infinite;transition:transform .2s ease}
-.doodle-dock img:nth-child(2){animation-delay:.6s}.doodle-dock img:nth-child(3){animation-delay:1.2s}
-.doodle-dock img:hover{transform:rotate(12deg) scale(1.18);animation-play-state:paused}
-.doodle-corner{width:clamp(65px,10vw,105px);height:clamp(65px,10vw,105px);object-fit:contain;float:right;margin:4px 8px 8px 18px;filter:drop-shadow(2px 4px 2px #4d3b5b20);animation:floaty 5s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
 .section:nth-of-type(even) .paper-card{background:#f0f8ff}
 .entry h3{color:#5d477e}
 a{color:#7650a1}a:hover{color:#a24f83}
-@media(prefers-reduced-motion:reduce){.doodle-dock img,.doodle-corner{animation:none!important}}
