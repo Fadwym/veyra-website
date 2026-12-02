@@ -25,3 +25,30 @@ h2{font-size:27px;font-weight:normal;margin:0 0 6px}h3{font-size:19px;font-weigh
 @keyframes sticker-in{from{opacity:0;transform:translateY(12px) rotate(-5deg)}to{opacity:1}}@keyframes wobble{0%,100%{transform:rotate(-2deg) scale(1)}25%{transform:rotate(3deg) scale(1.04)}55%{transform:rotate(-3deg) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:720px){.paper{margin:0;min-height:100vh;padding:18px 24px 40px}.paper:before{left:12px}.top{align-items:flex-start}.nav{gap:7px 12px;font-size:10px}.hero{grid-template-columns:1fr;padding:48px 0 35px;gap:20px}.stamp{justify-self:start;max-width:160px}.entries,.grid3{grid-template-columns:1fr}.pinned{position:relative;right:auto;top:auto;margin:8px 0 15px}.footer{flex-direction:column}}
+
+/* A brighter, friendlier scrapbook layer */
+:root{--paper:#fffaf2;--ink:#332d42;--muted:#777080;--purple:#8061ad;--line:#e6d9df;--yellow:#fff0a8;--pink:#ffd9e5;--blue:#d9efff;--green:#def4dc;--peach:#ffe2cc}
+body{background:radial-gradient(circle at 12% 8%,#f8dce8 0 7%,transparent 23%),radial-gradient(circle at 88% 18%,#dcecff 0 8%,transparent 24%),#eee8f2}
+.paper{background:linear-gradient(180deg,#fffdf8,#fff8f1);border:1px solid #fff;box-shadow:0 12px 40px #51425b20}
+.paper:before{background:#e8a9b8}
+.top{border-bottom:2px dotted #e6d9df}
+.nav a{padding:6px 9px;border-radius:20px}.nav a:hover,.nav a[aria-current=page]{background:#f0e5ff;border:0}
+.stamp{border:2px dashed #aa8bc9;border-radius:16px;background:#f3eaff;box-shadow:3px 4px 0 #8061ad20}
+.note{border-radius:4px 13px 4px 13px;background:#fff0a8;box-shadow:3px 4px 0 #e7d38c}
+.paper-card{border:1px solid #f1e4dc;border-radius:10px 4px 12px 5px}
+.paper-card:nth-child(odd){background:#fffaf0}.paper-card:nth-child(even){background:#f4f0ff}
+.entry{border-left:3px solid #d5b9ef}
+.sticker{border-radius:9px 3px 10px 4px;border:1px solid #e8c6d6}
+.sticker.blue{background:#d9efff}.sticker.pink{background:#ffd9e5}
+.pinned{border-radius:5px 13px 4px 10px;background:#fff0a8}
+.doodle-dock{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);flex-wrap:wrap;margin:8px auto 28px;padding:20px 12px 14px;max-width:760px;background:#f6efff;border:2px dashed #d7c3ec;border-radius:20px;position:relative}
+.doodle-dock:before{content:"sticker drawer";position:absolute;top:-12px;left:22px;padding:2px 10px;background:#dff4e3;border-radius:12px;font:11px "Courier New",monospace;color:#4f735b;transform:rotate(-3deg)}
+.doodle-dock img{width:clamp(65px,11vw,100px);height:clamp(65px,11vw,100px);object-fit:contain;filter:drop-shadow(2px 4px 2px #4d3b5b20);animation:floaty 4s ease-in-out infinite;transition:transform .2s ease}
+.doodle-dock img:nth-child(2){animation-delay:.6s}.doodle-dock img:nth-child(3){animation-delay:1.2s}
+.doodle-dock img:hover{transform:rotate(12deg) scale(1.18);animation-play-state:paused}
+.doodle-corner{width:clamp(65px,10vw,105px);height:clamp(65px,10vw,105px);object-fit:contain;float:right;margin:4px 8px 8px 18px;filter:drop-shadow(2px 4px 2px #4d3b5b20);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+.section:nth-of-type(even) .paper-card{background:#f0f8ff}
+.entry h3{color:#5d477e}
+a{color:#7650a1}a:hover{color:#a24f83}
+@media(prefers-reduced-motion:reduce){.doodle-dock img,.doodle-corner{animation:none!important}}
