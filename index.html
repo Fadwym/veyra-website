@@ -1,58 +1,77 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111019">
-  <meta name="description" content="Veyra is an Android launcher and client project for Minecraft: Java Edition. Follow its development and upcoming features.">
-  <title>Veyra — Java Edition, reimagined</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0d0c12;--panel:#17151f;--muted:#aaa5b7;--text:#f6f3fb;--purple:#b59aff;--line:#302a3d}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#302044 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-    a{color:inherit}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.18em}.mark{width:38px;height:38px;border:1px solid #9c83d8;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#292333,#100f16);box-shadow:0 0 28px #9c83d822}.mark svg{width:27px}.nav a{font-size:14px;color:var(--muted);text-decoration:none}.hero{padding:105px 0 90px;max-width:780px}.eyebrow{color:var(--purple);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(42px,8vw,78px);line-height:1.04;letter-spacing:-.055em;margin:20px 0}.hero h1 span{color:var(--purple)}.lead{max-width:650px;color:#c5c0ce;font-size:19px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line)}.primary{background:var(--purple);color:#17111f;border-color:var(--purple)}.status{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #7961a344;border-radius:999px;color:#d9caff;font-size:13px;margin-top:28px}.dot{width:7px;height:7px;background:#b59aff;border-radius:50%;box-shadow:0 0 12px #b59aff}.section{padding:58px 0}.section h2{font-size:30px;letter-spacing:-.03em;margin:0 0 12px}.sub{color:var(--muted);max-width:680px;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#1b1824,#131119);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:170px}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;margin-top:16px;color:#cbbaff;font-size:11px;text-transform:uppercase;letter-spacing:.12em}.roadmap{border-top:1px solid var(--line)}.road{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}.road strong{color:var(--purple)}.road span{color:#c3bdce}.notice{background:#17141e;border:1px solid var(--line);border-radius:16px;padding:20px;color:#c5c0ce;font-size:14px}.footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);font-size:12px}.footer p{margin:5px 0}
-    @media(max-width:700px){.hero{padding:76px 0 60px}.grid{grid-template-columns:1fr}.road{grid-template-columns:1fr;gap:4px}.nav{height:66px}.nav .links{display:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3efe7">
+<meta name="description" content="A small development notebook for Veyra, an Android launcher project for Minecraft: Java Edition.">
+<title>veyra — project notes</title>
+<style>
+:root{--paper:#f3efe7;--ink:#25212b;--muted:#77717a;--purple:#6e548f;--line:#d8d0c6;--yellow:#f0e5a9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e6e0d7;color:var(--ink);font:16px/1.7 Georgia,"Times New Roman",serif}
+.paper{position:relative;max-width:980px;min-height:100vh;margin:30px auto;background:var(--paper);padding:30px clamp(22px,6vw,72px) 55px;box-shadow:0 8px 35px #39302a18}
+.paper:before{content:"";position:absolute;inset:0 auto 0 25px;width:1px;background:#d9aaa5;opacity:.65}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;font:12px/1.4 "Courier New",monospace;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.top a{color:inherit;text-decoration:none}.brand{display:flex;align-items:center;gap:12px;color:var(--ink)!important;font-weight:bold;letter-spacing:.22em}.brand img{width:44px;height:44px;object-fit:cover;border-radius:10px;border:1px solid #c9c0b7}
+.hero{padding:65px 0 52px;display:grid;grid-template-columns:1fr 190px;gap:35px;align-items:center}
+.kicker,.smallcaps{font:12px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+h1{font-size:clamp(42px,7vw,72px);line-height:.98;font-weight:normal;letter-spacing:-.055em;margin:15px 0 20px}
+h1 em{color:var(--purple);font-style:italic}.intro{font-size:19px;max-width:570px;margin:0;color:#514b54}
+.stamp{transform:rotate(3deg);border:1px solid #9b83a8;color:#765a8b;padding:12px 10px;text-align:center;font:12px/1.5 "Courier New",monospace;text-transform:uppercase;letter-spacing:.1em}
+.stamp b{display:block;font:normal 22px Georgia,serif;margin:3px 0}
+.note{background:var(--yellow);padding:10px 14px;display:inline-block;transform:rotate(-1deg);font:13px "Courier New",monospace;margin-top:22px}
+.section{padding:30px 0;border-top:1px solid var(--line)}h2{font-size:27px;font-weight:normal;margin:0 0 6px}.hint{color:var(--muted);font:13px "Courier New",monospace;margin:0 0 22px}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:24px 35px}.entry{padding-left:17px;border-left:2px solid #b7a5c7}.entry h3{font-size:19px;font-weight:normal;margin:0 0 5px}.entry p{margin:0;color:#625b64;font-size:15px}.state{display:inline-block;margin-top:9px;color:var(--purple);font:11px "Courier New",monospace;text-transform:uppercase;letter-spacing:.08em}
+.log{border-collapse:collapse;width:100%;font-size:15px}.log td{padding:11px 8px;border-bottom:1px dashed var(--line);vertical-align:top}.log td:first-child{width:125px;color:var(--purple);font:12px "Courier New",monospace;padding-top:15px}
+.about{max-width:740px;color:#625b64;font-size:14px}.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:17px;font:13px "Courier New",monospace}.links a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:3px}
+.footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:11px "Courier New",monospace}
+@media(max-width:650px){.paper{margin:0;min-height:100vh;padding:22px 24px 40px}.paper:before{left:12px}.hero{grid-template-columns:1fr;padding:48px 0 35px;gap:20px}.stamp{justify-self:start;max-width:160px}.entries{grid-template-columns:1fr}.top .navlinks{display:none}.footer{flex-direction:column}}
+</style>
 </head>
 <body>
-  <header class="wrap nav">
-    <a class="brand" href="#" aria-label="Veyra home"><span class="mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 8 18 32h5L34 8" stroke="#d4c3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 23C7 9 23 3 34 12c8 7 3 20-8 23" stroke="#9878d7" stroke-width="2.2" stroke-linecap="round"/></svg></span>VEYRA</a>
-    <div class="links"><a href="#features">Features</a>&nbsp;&nbsp;&nbsp; <a href="#roadmap">Roadmap</a>&nbsp;&nbsp;&nbsp; <a href="#about">About</a></div>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow">An Android project</div>
-      <h1>Java Edition,<br><span>reimagined.</span></h1>
-      <p class="lead">Veyra is an Android launcher and client project focused on bringing a thoughtful, customizable Minecraft: Java Edition experience to mobile.</p>
-      <div class="actions"><a class="btn primary" href="#roadmap">Explore the project</a><a class="btn" href="https://github.com/Fadwym">Developer on GitHub</a></div>
-      <div class="status"><span class="dot"></span>Early development · Not yet ready for gameplay</div>
-    </section>
-    <section class="section" id="features">
-      <h2>Built around your game</h2>
-      <p class="sub">The goal is to bring launcher essentials and client-style customization together in one mobile experience.</p>
-      <div class="grid">
-        <article class="card"><h3>Installations</h3><p>Create and manage game profiles and download official version files.</p><span class="tag">In development</span></article>
-        <article class="card"><h3>Modrinth discovery</h3><p>Browse compatible projects and manage supported mods, resource packs and shaders.</p><span class="tag">In development</span></article>
-        <article class="card"><h3>Microsoft account</h3><p>Authentication work includes Microsoft and Xbox Live/XSTS steps. Minecraft Services approval is still pending.</p><span class="tag">Integration testing</span></article>
-        <article class="card"><h3>Library</h3><p>A central place for profiles and installed content is part of the planned experience.</p><span class="tag">Planned</span></article>
-        <article class="card"><h3>Client customization</h3><p>Performance options, interface preferences and mobile controls are planned.</p><span class="tag">Planned</span></article>
-        <article class="card"><h3>Android gameplay</h3><p>An Android-compatible Java runtime, native components, rendering, audio and input are not implemented yet.</p><span class="tag">Not implemented</span></article>
-      </div>
-    </section>
-    <section class="section" id="roadmap">
-      <h2>Development roadmap</h2>
-      <p class="sub">Veyra is being developed in stages. Features and dates may change as testing progresses.</p>
-      <div class="roadmap">
-        <div class="road"><strong>Current focus</strong><span>Stabilize the app, test existing screens and improve Modrinth content management.</span></div>
-        <div class="road"><strong>Next</strong><span>Pack importing, library management and a reliable download manager.</span></div>
-        <div class="road"><strong>Later</strong><span>Mod-loader setup, Android Java runtime integration and the game launch pipeline.</span></div>
-        <div class="road"><strong>Long-term</strong><span>Rendering, audio, touch controls and a complete mobile gameplay experience.</span></div>
-      </div>
-    </section>
-    <section class="section" id="about">
-      <h2>About Veyra</h2>
-      <div class="notice">Veyra is an independent, community-oriented project currently in development. It is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft. Minecraft is a trademark of Microsoft Corporation. Veyra is intended to respect official account authentication, game ownership and licensing requirements. Gameplay will not be enabled unless the required authentication and ownership checks are satisfied.</div>
-    </section>
-  </main>
-  <footer class="footer"><div class="wrap"><p><strong>VEYRA</strong> · Independent Android launcher project</p><p>Development status: early development. No public release date has been announced.</p><p>© 2026 Veyra project.</p></div></footer>
+<main class="paper">
+<header class="top">
+<a class="brand" href="#"><img src="assets/veyra-logo.jpg" alt="Veyra app icon"> VEYRA</a>
+<span class="navlinks">field notes / android / java edition</span>
+<span>no. 001 · 2026</span>
+</header>
+<section class="hero">
+<div>
+<div class="kicker">a project in progress</div>
+<h1>Veyra<span>:</span><br><em>still taking shape.</em></h1>
+<p class="intro">An Android launcher project for Minecraft: Java Edition. A place to keep the launcher, content and client-side ideas together — and see where they go.</p>
+<div class="note">status: early development / work in progress</div>
+</div>
+<div class="stamp">development<br><b>VE / 01</b>notes & experiments</div>
+</section>
+<section class="section">
+<h2>What I'm working on</h2>
+<p class="hint">rough list · some things work, some are still ideas</p>
+<div class="entries">
+<article class="entry"><h3>Profiles & installations</h3><p>Separate game profiles and the basics for managing versions.</p><span class="state">being built</span></article>
+<article class="entry"><h3>Modrinth</h3><p>Finding mods, resource packs and shaders, then installing compatible files into a profile.</p><span class="state">early integration</span></article>
+<article class="entry"><h3>Microsoft / Xbox sign-in</h3><p>The Microsoft and Xbox authentication steps are implemented. Minecraft Services still needs AppID approval.</p><span class="state">testing · approval pending</span></article>
+<article class="entry"><h3>Library & downloads</h3><p>A better place to see installed content and keep track of downloads.</p><span class="state">on the list</span></article>
+<article class="entry"><h3>Client settings</h3><p>HUD, performance preferences and mobile controls. Not there yet.</p><span class="state">planned</span></article>
+<article class="entry"><h3>Actually running the game</h3><p>Android Java runtime, native libraries, renderer, audio and input still need to be made.</p><span class="state">not implemented</span></article>
+</div>
+</section>
+<section class="section">
+<h2>Next pages in the notebook</h2>
+<p class="hint">the order may change as testing happens</p>
+<table class="log">
+<tr><td>01 / now</td><td>Test the current app, fix what breaks, tidy up the existing screens.</td></tr>
+<tr><td>02 / soon</td><td>Modpack importing, library management and download queue.</td></tr>
+<tr><td>03 / later</td><td>Mod-loader setup and the Android runtime / launch pipeline.</td></tr>
+<tr><td>04 / someday</td><td>Rendering, sound, touch controls and the rest of the gameplay experience.</td></tr>
+</table>
+</section>
+<section class="section">
+<h2>A small note</h2>
+<p class="about">Veyra is an independent project and is not affiliated with, endorsed by or sponsored by Mojang Studios or Microsoft. Minecraft is a trademark of Microsoft Corporation. The aim is to respect official sign-in, ownership and licensing checks. The game cannot be launched through Veyra yet.</p>
+<div class="links"><a href="https://github.com/Fadwym">GitHub / Fadwym</a><a href="https://github.com/Fadwym/Veyra">source repository (private)</a></div>
+</section>
+<footer class="footer"><span>VEYRA — working notes, not a release announcement</span><span>last edited: dec 2026</span></footer>
+</main>
 </body>
 </html>
